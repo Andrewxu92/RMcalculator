@@ -1,0 +1,55 @@
+<!--pages/profile/profile.wxml v1.1-->
+<view class="profile-container">
+  <view class="profile-header">
+    <view class="avatar">🏋️</view>
+    <text class="profile-name">健身爱好者</text>
+    <text class="profile-desc">自重训练 · RM计算器</text>
+  </view>
+
+  <!-- 我的信息卡片 -->
+  <view class="card">
+    <view class="card-title">我的信息</view>
+    <view class="info-row" bindtap="updateWeight">
+      <text class="info-label">体重</text>
+      <view class="info-value-wrap">
+        <text class="info-value">{{userInfo.weight || '--'}} kg</text>
+        <text class="info-arrow">›</text>
+      </view>
+    </view>
+    <view class="info-row">
+      <text class="info-label">App版本</text>
+      <text class="info-value">{{version}}</text>
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="card">
+    <view class="card-title">数据管理</view>
+    <view class="info-row" bindtap="viewPrivacy">
+      <text class="info-label">隐私保护指引</text>
+      <text class="info-arrow">›</text>
+    </view>
+    <view class="info-row" bindtap="exportData">
+      <text class="info-label">导出训练数据</text>
+      <text class="info-arrow">›</text>
+    </view>
+    <view class="info-row danger" bindtap="clearData">
+      <text class="info-label danger-text">清除所有数据</text>
+      <text class="info-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="card">
+    <view class="card-title">关于</view>
+    <view class="about-text">
+      <text>RM计算器 v{{version}}</text>
+      <text class="block mt-10">本工具帮助自重训练者计算不同RM强度下需要额外增加的负重。</text>
+      <text class="block mt-10">所有数据仅存储于本机，不会上传至任何服务器。</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text>Made with 💪 for自重训练者</text>
+  </view>
+</view>

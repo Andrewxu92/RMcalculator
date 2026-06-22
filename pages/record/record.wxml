@@ -1,0 +1,81 @@
+<!--pages/record/record.wxml - 训练记录页 v1.1-->
+<view class="record-container">
+  <view class="page-header">
+    <text class="header-title">训练记录</text>
+    <text class="header-desc">记录你的每一次训练</text>
+  </view>
+
+  <!-- 来自计算器的待保存结果 -->
+  <view class="card pending-card" wx:if="{{pendingResult}}">
+    <view class="card-title">待保存的计算结果</view>
+    <view class="pending-info">
+      <view class="pending-row">
+        <text class="pending-label">动作</text>
+        <text class="pending-value">{{pendingResult.exercise}}</text>
+      </view>
+      <view class="pending-row">
+        <text class="pending-label">目标</text>
+        <text class="pending-value">{{pendingResult.targetReps}}RM（{{pendingResult.percent}}%）</text>
+      </view>
+      <view class="pending-row">
+        <text class="pending-label">建议负重</text>
+        <text class="pending-value highlight">{{pendingResult.additionalWeight}} kg</text>
+      </view>
+    </view>
+    <button class="btn btn-primary mt-20" bindtap="savePending">保存到记录</button>
+  </view>
+
+  <!-- 手动添加记录 -->
+  <view class="card">
+    <view class="card-title">手动添加</view>
+    <picker
+      mode="selector"
+      range="{{exerciseOptions}}"
+      range-key="name"
+      value="{{newRecord.exerciseIndex}}"
+      bindchange="onExerciseChange"
+    >
+      <view class="picker-field">
+        <text>{{exerciseOptions[newRecord.exerciseIndex].name || '选择动作'}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+
+    <view class="input-row mt-20">
+      <view class="input-wrap half">
+        <text class="input-label">负重（kg）</text>
+        <input class="input-field" type="digit" placeholder="0" value="{{newRecord.weight}}" bindinput="onWeightInput"/>
+      </view>
+      <view class="input-wrap half">
+        <text class="input-label">次数</text>
+        <input class="input-field" type="number" placeholder="0" value="{{newRecord.reps}}" bindinput="onRepsInput"/>
+      </view>
+    </view>
+
+    <view class="input-wrap mt-20">
+      <text class="input-label">备注（可选）</text>
+      <input class="input-field" placeholder="例如：状态很好" value="{{newRecord.note}}" bindinput="onNoteInput"/>
+    </view>
+
+    <button class="btn btn-primary mt-20" bindtap="saveManual">保存记录</button>
+  </view>
+
+  <!-- 今日记录列表 -->
+  <view class="card" wx:if="{{todayRecords.length > 0}}">
+    <view class="card-title">今日记录</view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{todayRecords}}" wx:key="id">
+        <view class="record-info">
+          <text class="record-exercise">{{item.exercise}}</text>
+          <text class="record-detail">{{item.weight}}kg × {{item.reps}}次</text>
+        </view>
+        <text class="record-delete" bindtap="deleteRecord" data-id="{{item.id}}">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!pendingResult && todayRecords.length === 0}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无记录，去计算器算一组吧</text>
+  </view>
+</view>

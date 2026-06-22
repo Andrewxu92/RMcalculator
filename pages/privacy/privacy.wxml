@@ -1,0 +1,53 @@
+<!--pages/privacy/privacy.wxml - 隐私保护指引页面-->
+<view class="privacy-container">
+  <view class="privacy-header">
+    <view class="privacy-icon">🛡️</view>
+    <text class="privacy-title">隐私保护指引</text>
+    <text class="privacy-subtitle">更新日期：2026年6月</text>
+  </view>
+
+  <view class="privacy-body">
+    <view class="privacy-section">
+      <view class="section-title">一、信息收集</view>
+      <view class="section-content">
+        <text>本小程序仅收集必要信息以提供 RM 计算功能：</text>
+        <view class="bullet-list">
+          <text>• 体重信息：用于 RM 负重计算，仅存储于本地设备</text>
+          <text>• 训练记录：训练数据仅存储于本地设备，不会同步至服务器</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="privacy-section">
+      <view class="section-title">二、信息存储</view>
+      <view class="section-content">
+        <text>所有数据均存储于您的设备本地（wx.setStorageSync），我们不会上传、收集或向任何第三方分享您的个人数据。</text>
+      </view>
+    </view>
+
+    <view class="privacy-section">
+      <view class="section-title">三、信息删除</view>
+      <view class="section-content">
+        <text>您可以通过小程序内的"清除数据"功能删除所有本地存储的个人信息。卸载小程序也会清除所有本地数据。</text>
+      </view>
+    </view>
+
+    <view class="privacy-section">
+      <view class="section-title">四、联系方式</view>
+      <view class="section-content">
+        <text>如有任何隐私问题，请通过小程序内"意见反馈"联系我们。</text>
+      </view>
+    </view>
+
+    <view class="privacy-section">
+      <view class="section-title">五、政策更新</view>
+      <view class="section-content">
+        <text>本指引如有更新，将在小程序内公告。继续使用即表示您同意更新后的指引。</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="privacy-footer">
+    <button class="btn-agree" bindtap="onAgree">我已知晓并同意</button>
+  </view>
+</view>

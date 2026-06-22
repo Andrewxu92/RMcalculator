@@ -1,0 +1,50 @@
+<!--pages/index/index.wxml - 首页/ landing page v1.1-->
+<view class="index-container">
+  <!-- 顶部 Hero -->
+  <view class="hero">
+    <view class="hero-icon">💪</view>
+    <text class="hero-title">RM 计算器</text>
+    <text class="hero-subtitle">自重训练 · 负重计算助手</text>
+  </view>
+
+  <!-- 功能说明卡片 -->
+  <view class="card about-card">
+    <view class="card-title">什么是 RM？</view>
+    <view class="about-text">
+      <text>RM（Repetition Maximum）即"最多能重复 N 次的重量"。</text>
+      <text class="mt-10 block">例如：8RM 表示你最多能用某个重量完成 8 次动作。</text>
+    </view>
+    <view class="divider"></view>
+    <view class="card-title">自重动作怎么算？</view>
+    <view class="about-text">
+      <text>自重动作中，你的身体就是负重的一部分。</text>
+      <text class="block mt-10">本工具帮你计算：要达到目标 RM，需要额外加多少重量。</text>
+    </view>
+  </view>
+
+  <!-- 支持的动作用卡片展示 -->
+  <view class="card">
+    <view class="card-title">支持的动作</view>
+    <view class="exercise-grid">
+      <view class="exercise-item" wx:for="{{exerciseOptions}}" wx:key="id">
+        <view class="exercise-item-name">{{item.name}}</view>
+        <view class="tag tag-blue">{{item.category}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- CTA 按钮 -->
+  <view class="cta-area">
+    <button class="btn btn-primary btn-large" bindtap="goCalculator">
+      开始计算
+    </button>
+    <button class="btn btn-secondary mt-20" bindtap="goRecord">
+      查看训练记录
+    </button>
+  </view>
+
+  <!-- 底部版本号 -->
+  <view class="footer-version">
+    <text>v{{version}} · 数据仅存储于本机</text>
+  </view>
+</view>

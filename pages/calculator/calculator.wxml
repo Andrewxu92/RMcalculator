@@ -1,0 +1,121 @@
+<!--pages/calculator/calculator.wxml - RM计算器主页面 v1.1-->
+<view class="page-container">
+  <!-- 顶部说明 -->
+  <view class="page-header">
+    <text class="header-title">RM 计算器</text>
+    <text class="header-desc">输入1RM负重，计算目标RM需加负重</text>
+  </view>
+
+  <!-- 当前体重卡片 -->
+  <view class="card weight-card" bindtap="updateWeight">
+    <view class="weight-row">
+      <text class="weight-label">当前体重</text>
+      <view class="weight-value-wrap">
+        <text class="weight-value">{{userInfo.weight || '--'}}</text>
+        <text class="weight-unit">kg</text>
+        <text class="weight-edit">修改 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 动作选择 -->
+  <view class="card">
+    <view class="card-title">训练动作</view>
+    <picker
+      mode="selector"
+      range="{{exerciseOptions}}"
+      range-key="name"
+      value="{{selectedExerciseIndex}}"
+      bindchange="onExerciseChange"
+    >
+      <view class="picker-field">
+        <text class="picker-text">{{selectedExercise.name || '请选择动作'}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+    <view class="exercise-tag mt-10" wx:if="{{selectedExercise.category}}">
+      <text class="tag tag-blue">{{selectedExercise.category}}</text>
+    </view>
+  </view>
+
+  <!-- 1RM负重输入 -->
+  <view class="card">
+    <view class="card-title">1RM 负重（kg）</view>
+    <view class="input-tip">即：你能完成1次该动作时，额外加的重量</view>
+    <input
+      class="input-field"
+      type="digit"
+      placeholder="请输入1RM负重"
+      value="{{oneRmWeight}}"
+      bindinput="onOneRmWeightInput"
+      bindconfirm="calculateRM"
+    />
+    <!-- 显示已保存的 1RM 提示 -->
+    <view class="saved-hint" wx:if="{{savedOneRmWeight && !oneRmWeight}}">
+      <text class="hint-icon">💡</text>
+      <text class="hint-text">已自动填入上次记录：{{savedOneRmWeight}} kg</text>
+    </view>
+  </view>
+
+  <!-- RM强度选择 -->
+  <view class="card">
+    <view class="card-title">目标 RM 强度</view>
+    <picker
+      mode="selector"
+      range="{{rmOptions}}"
+      range-key="label"
+      value="{{selectedRmIndex}}"
+      bindchange="onRmChange"
+    >
+      <view class="picker-field">
+        <text class="picker-text">{{selectedRm.label || '请选择RM强度'}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 计算按钮 -->
+  <view class="action-area">
+    <button class="btn btn-primary btn-large" bindtap="calculateRM" disabled="{{!canCalculate}}">
+      开始计算
+    </button>
+    <button class="btn btn-secondary mt-20" bindtap="resetCalculator" wx:if="{{calculationResult}}">
+      重置
+    </button>
+  </view>
+
+  <!-- 计算结果 -->
+  <view class="result-panel" wx:if="{{calculationResult}}" >
+    <view class="result-label">目标负重（含体重）</view>
+    <view class="result-value">{{calculationResult.targetWeight}}<text class="result-unit-inline"> kg</text></view>
+    <view class="result-detail">
+      <view class="result-row">
+        <text class="result-detail-label">1RM负重</text>
+        <text class="result-detail-value">{{calculationResult.oneRm}} kg</text>
+      </view>
+      <view class="result-row">
+        <text class="result-detail-label">目标百分比</text>
+        <text class="result-detail-value">{{calculationResult.targetRmPercent}}%</text>
+      </view>
+      <view class="result-row highlight">
+        <text class="result-detail-label">需额外加负重</text>
+        <text class="result-detail-value">{{calculationResult.additionalWeight}} kg</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加到记录按钮 -->
+  <view class="action-area" wx:if="{{calculationResult}}">
+    <button class="btn btn-primary" bindtap="addToRecord">
+      保存并记录下一组
+    </button>
+    <view class="action-row mt-10">
+      <button class="btn btn-text" bindtap="viewRecords">查看历史记录</button>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer-note">
+    <text>计算公式：(1RM负重+体重) × 目标百分比 − 体重 = 需额外负重</text>
+  </view>
+</view>

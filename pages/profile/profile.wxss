@@ -1,0 +1,36 @@
+/* pages/profile/profile.wxss v1.1 */
+.profile-container { min-height:100vh; background:#f0f4f8; padding-bottom: calc(120rpx + env(safe-area-inset-bottom)); }
+
+.profile-header {
+  display:flex; flex-direction:column; align-items:center;
+  padding:60rpx 40rpx 40rpx;
+  background: linear-gradient(135deg,#1e3a5f 0%,#2d6a8f 100%);
+  color:#fff; border-radius: 0 0 48rpx 48rpx;
+  margin-bottom:-20rpx;
+}
+.avatar { font-size:96rpx; margin-bottom:16rpx; }
+.profile-name { font-size:36rpx; font-weight:700; margin-bottom:6rpx; }
+.profile-desc { font-size:24rpx; opacity:0.7; }
+
+/* 信息行 */
+.info-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:24rpx 0; border-bottom:1rpx solid #f0f4f8;
+}
+.info-row:last-child { border-bottom:none; }
+.info-label { font-size:28rpx; color:#4a5568; }
+.info-value { font-size:28rpx; font-weight:500; color:#1e3a5f; }
+.info-value-wrap { display:flex; align-items:center; gap:8rpx; }
+.info-arrow { font-size:28rpx; color:#a0aec0; }
+.danger-text { color:#e53e3e !important; }
+
+/* 关于文字 */
+.about-text { font-size:24rpx; color:#718096; line-height:1.8; }
+.block { display:block; }
+.mt-10 { margin-top:10rpx; }
+
+/* 底部 */
+.footer {
+  text-align:center; padding:40rpx 0 20rpx;
+  font-size:22rpx; color:#a0aec0;
+}
